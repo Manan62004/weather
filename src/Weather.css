@@ -337,6 +337,7 @@ button {
   color: var(--ink-muted);
   cursor: pointer;
   margin: 0 6px 6px 0;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 

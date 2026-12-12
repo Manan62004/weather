@@ -182,7 +182,7 @@ function Weather() {
     lat = null,
     lon = null,
     searchCity = city,
-    selectedUnit = unit
+    selectedUnit = unit,
   ) => {
     if (!lat && !lon && searchCity.trim() === "") {
       alert("Please Enter a City");
@@ -211,7 +211,7 @@ function Weather() {
       const { lat: latitude, lon: longitude } = response.data.coord;
 
       const airResponse = await axios.get(
-        `https://api.openweathermap.org/data/2.5/air_pollution?lat=${latitude}&lon=${longitude}&appid=${API_KEY}`
+        `https://api.openweathermap.org/data/2.5/air_pollution?lat=${latitude}&lon=${longitude}&appid=${API_KEY}`,
       );
 
       setAirQuality(airResponse.data.list[0]);
@@ -250,8 +250,8 @@ function Weather() {
     selectDay === "Today"
       ? groupedForecast[todayDate] || []
       : selectDay === "All"
-      ? dailyForecast
-      : groupedForecast[selectDay] || [];
+        ? dailyForecast
+        : groupedForecast[selectDay] || [];
 
   const getCurrentLocation = () => {
     setLoading(true);
@@ -263,7 +263,7 @@ function Weather() {
       () => {
         setLoading(false);
         setError("Unable to get Location");
-      }
+      },
     );
   };
 
@@ -359,10 +359,7 @@ function Weather() {
               ))}
 
               <h3>City: {weatherData?.name}</h3>
-              <button
-                className="btn btn-outline-warning"
-                onClick={addFavorite}
-              >
+              <button className="btn btn-outline-warning" onClick={addFavorite}>
                 💖
               </button>
               <img
@@ -378,7 +375,9 @@ function Weather() {
                 {tempUnit}
               </h3>
               <h3>Pressure: {weatherData.main.pressure} hPa</h3>
-              <h3>Visibility: {(weatherData.visibility / 1000).toFixed(1)} km</h3>
+              <h3>
+                Visibility: {(weatherData.visibility / 1000).toFixed(1)} km
+              </h3>
               <h3>
                 Sunrise:{" "}
                 {new Date(weatherData.sys.sunrise * 1000).toLocaleTimeString()}
@@ -418,9 +417,15 @@ function Weather() {
                   {tempUnit}
                 </button>
 
-                <button
+                {/* <button
                   onClick={() => setSelectDay("Today")}
                   className={selectDay === "Today" ? "active-day col-2" : "col-2"}
+                >
+                  Today
+                </button> */}
+                <button
+                  onClick={() => setSelectDay("Today")}
+                  className={selectDay === "Today" ? "active-day" : ""}
                 >
                   Today
                 </button>
@@ -490,7 +495,7 @@ function Weather() {
                 {dailyForecast.map((item) => {
                   const day = new Date(item.dt_txt).toLocaleDateString(
                     "en-US",
-                    { weekday: "short" }
+                    { weekday: "short" },
                   );
                   return (
                     <div key={item.dt}>
